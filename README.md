@@ -56,6 +56,14 @@ exec "$SHARED_OPS/deploy-role.sh" --rol <rol> --policy-file "$RAIZ/infra/policie
   --repo <owner/name> --environments <staging,production> "$@"
 ```
 
+## Renombrar un tenant: `rename_tenant.sql`
+
+Pasa un tenant de un id heredado a su RUC en el schema de un producto, en una transacción. Origen:
+ferreteria-system; segundo uso: foody. Simula y hace ROLLBACK salvo `-v confirmar=RENAME`. No toca S3 ni
+secretos. Parámetros y advertencias, en la cabecera del archivo.
+
+Prueba: `TEST_DB=postgresql://… bash tests/test_rename_tenant.sh` (BD desechable).
+
 ## Auditoría SEO on-page: `seo-auditoria.mjs`
 
 Recorre todas las URLs del sitemap de un sitio y revisa lo que se puede ver en el HTML servido,
